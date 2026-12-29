@@ -1,4 +1,15 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BeamNG Mods · Mod Arşivi</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+const systemTheme=matchMedia('(prefers-color-scheme: dark)')
+let preference='system'
+try{preference=localStorage.getItem('beamTheme')||'system'}catch{}
+function applyTheme(){
+ const dark=preference==='system'?systemTheme.matches:preference==='dark'
+ document.documentElement.dataset.theme=dark?'dark':'light'
+}
+applyTheme()
+systemTheme.addEventListener('change',applyTheme)
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#19191d;font:100%/1.45 system-ui,sans-serif}main,nav{width:min(90%,1160px);margin:auto}header{position:sticky;top:0;z-index:1;background:#f5f5f7da;backdrop-filter:blur(22px) saturate(160%)}
 nav,.row,button,a,label,.item{display:flex;align-items:center;gap:.6rem}nav{height:5rem}strong{font-size:1.26rem;letter-spacing:-.05em;margin-right:auto;display:flex;align-items:center;gap:.6rem}i{width:32px;height:23px;transform:skew(-23deg);background:linear-gradient(90deg,#ff9d99 15%,transparent 15% 24%,#ff5049 24% 49%,transparent 49% 58%,#df1629 58%);border-radius:3px}
@@ -28,8 +39,45 @@ video{width:100%;height:auto;mask-image:linear-gradient(transparent,#000 20%)}
 .projects a{font-size:1rem;gap:.7rem;padding:1rem}
 #play{right:.5rem;bottom:.5rem}
 }
+
+.theme{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%}
+.theme:hover{background:#e6e6eb}
+.theme:focus-within{outline:3px solid #438fff}
+.theme select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font:inherit}
+.theme svg{display:none}
+.theme[data-mode=system] .system,.theme[data-mode=dark] .dark,.theme[data-mode=light] .light{display:block}
+:root[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#101013;color:#f6f6fa}
+[data-theme=dark] header{background:#101013de}
+[data-theme=dark] section{background:#1c1d22}
+[data-theme=dark] video{filter:brightness(.68) contrast(1.08)}
+[data-theme=dark] :is(p,small,footer,label,.brand svg,.projects svg:last-child){color:#bdbdc7}
+[data-theme=dark] :is(.projects a,.brand,dialog,#grid.list){background:#202025}
+[data-theme=dark] :is(button:hover,.projects a:hover,.theme:hover,#close){background:#34343b}
+[data-theme=dark] :is(label,form input,textarea){background:#2a2a31}
+[data-theme=dark] :is(input,textarea){color:#fafafa}
+[data-theme=dark] ::placeholder{color:#b2b2bd}
+[data-theme=dark] .primary{background:#f2f2f6;color:#16161b}
+[data-theme=dark] .primary:hover{background:#dddde5}
+[data-theme=dark] #browse:hover{background:#bd0b20}
+[data-theme=dark] .brand img{background:#f6f6f8;border-radius:.8rem;padding:.25rem;scale:1}
+[data-theme=dark] .brand:is(:first-child,:nth-child(3),:nth-child(5),:nth-child(6)) img{object-fit:contain;padding:0}
+[data-theme=dark] .item{border-color:#ffffff21}
+[data-theme=dark] :is(.projects svg:first-child,.item a){color:#ff939b;background:#48242c}
+[data-theme=dark] .heart[aria-pressed=true] svg{color:#ff6270;fill:currentColor}
+[data-theme=dark] .item a:hover{background:#622a35}
+@media(max-width:390px){nav{width:95%}nav #fav{padding:0;width:44px}nav #ask{padding:0 .65rem}strong{gap:.4rem;font-size:.96rem}}
+@media(max-width:345px){nav #ask svg{display:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){[data-theme=dark] header{background:#101013}}
+@media(prefers-reduced-motion:no-preference){body,header,section,.projects a,.brand,label,.primary{transition:background-color .22s,color .18s,transform .18s}video{transition:filter .22s}}
 </style>
-<header><nav><strong><i></i>BeamNG Mods</strong><button id="fav" aria-label="Favoriler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg><span>Favoriler</span></button><button id="ask" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"/></svg> Mod iste</button></nav></header>
+<header><nav><strong><i></i>BeamNG Mods</strong>
+<div class="theme" title="Tema" data-mode="system">
+<svg class="system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+<svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 1 1 10 3a9 9 0 0 0 11 11Z"/></svg>
+<svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+<select id="theme" aria-label="Tema"><option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select>
+</div><button id="fav" aria-label="Favoriler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg><span>Favoriler</span></button><button id="ask" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"/></svg> Mod iste</button></nav></header>
 <main><section>
 <video muted playsinline loop preload="metadata" poster="assets/start.jpg" src="assets/crash.mp4?v=2" aria-label="Kırmızı aracın bariyere çarptığı üç boyutlu animasyon"></video>
 <button id="play" aria-label="Oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg></button><h1>BeamNG<br>Mod Arşivi</h1><p>8 marka · 18 araç modu</p><button id="browse">Modları keşfet <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4V20M5 13L12 20 19 13"/></svg></button></section>
@@ -99,6 +147,15 @@ q.oninput=render
 $('browse').onclick=()=>{q.focus({preventScroll:true});$('bar').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})}
 render()
 
+const themePicker=$('theme')
+themePicker.value=preference
+themePicker.parentElement.dataset.mode=preference
+themePicker.onchange=()=>{
+ preference=themePicker.value
+ themePicker.parentElement.dataset.mode=preference
+ try{localStorage.setItem('beamTheme',preference)}catch{}
+ applyTheme()
+}
 const clip=document.querySelector('video'), toggle=$('play')
 clip.muted=true
 function playback(){
