@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="56" viewBox="0 0 256 56">
+  <title>Siteyi ziyaret et</title>
+  <rect width="256" height="56" rx="28" fill="#d9192d"/>
+  <g transform="translate(27 18) skewX(-20)" fill="white">
+    <rect width="4" height="20" opacity=".55"/>
+    <rect x="7" width="6" height="20" opacity=".8"/>
+    <rect x="16" width="10" height="20"/>
+  </g>
+  <text x="128" y="34" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="17" font-weight="bold">Siteyi ziyaret et</text>
+  <path d="M214 34l12-12m-12 0h12v12" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

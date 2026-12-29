@@ -1,477 +1,76 @@
-<!DOCTYPE html>
-<html lang="tr">
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BeamNG Mods · Mod Arşivi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#19191d;font:100%/1.45 system-ui,sans-serif}main,nav{width:min(90%,1160px);margin:auto}header{position:sticky;top:0;z-index:1;background:#f5f5f7da;backdrop-filter:blur(22px) saturate(160%)}
+nav,.row,button,a,label,.item{display:flex;align-items:center;gap:.6rem}nav{height:5rem}strong{font-size:1.26rem;letter-spacing:-.05em;margin-right:auto;display:flex;align-items:center;gap:.6rem}i{width:32px;height:23px;transform:skew(-23deg);background:linear-gradient(90deg,#ff9d99 15%,transparent 15% 24%,#ff5049 24% 49%,transparent 49% 58%,#df1629 58%);border-radius:3px}
+button,a{font:600 .91rem system-ui;color:inherit;border:none;background:none;text-decoration:none;border-radius:3rem;cursor:pointer;justify-content:center;min-height:44px;padding:0 1rem;transition:transform .18s,background .18s;touch-action:manipulation}button:hover,a:hover{background:#e6e6eb}button:active,a:active{transform:scale(.96);transition-duration:60ms}svg{width:1.22rem;height:1.22rem;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.primary{background:#1c1c20;color:white;padding:0 1.25rem}.primary:hover{background:#393940}
+section{--photo:url(assets/car.png);background:var(--photo) center/cover;border-radius:2rem;padding:4.6% 5%;min-height:300px;aspect-ratio:3.17;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+h1,h2,p{margin:0}h1{font-size:clamp(3rem,5.35vw,4.4rem);letter-spacing:-.065em;line-height:1.01;font-weight:730}p,small{color:#595961}p{margin:1rem 0 1.55rem;font-size:1.05rem}section button{background:#d9192d;color:white;padding:0 1.3rem;min-height:46px}section button:hover{background:#bd0b20}
+.row{justify-content:space-between;margin:2.3rem 0 1.2rem}h2{font-size:1.8rem;letter-spacing:-.045em;line-height:1.2}label,input,textarea{background:#e8e8ed;border-radius:1rem;border:0;font:inherit;color:inherit;padding:.8rem;width:100%}label{width:min(48%,21rem);border-radius:2rem;color:#606069;padding:0 1rem}label input{background:none;outline:none;padding:.78rem 0;min-width:0;color:#171719}label:focus-within{outline:3px solid #2872df}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.brand{background:white;border-radius:1.35rem;padding:1.6rem 1.2rem;justify-content:flex-start;text-align:left;gap:1rem;box-shadow:0 2px 8px #14142905;font-size:1.1rem;letter-spacing:-.025em;min-height:7rem}.brand:hover{background:white;box-shadow:0 5px 22px #14142910;transform:translateY(-2px)}.brand:active{transform:scale(.97)}img{width:3.25rem;height:3.25rem;object-fit:contain}.brand:is(:first-child,:nth-child(3),:nth-child(5),:nth-child(6)) img{scale:1.38}.brand svg{margin-left:auto;color:#94949c;width:1rem}small{display:block;font:400 .88rem/1.55 system-ui;letter-spacing:0;margin-top:.18rem}
+dialog{border:none;border-radius:1.7rem;width:min(93%,32rem);padding:1.6rem;color:inherit;box-shadow:0 20px 90px #0003}dialog::backdrop{background:#10101b66;backdrop-filter:blur(6px)}dialog .row{margin:0 0 1rem}dialog button,.heart{width:44px;padding:0;flex:none}#close{background:#eeeef2}form>*{margin-top:.7rem}form button{width:100%}textarea{resize:vertical}body:has(dialog[open]){overflow:hidden}.item{padding:1rem 0;border-top:1px solid #15152514;gap:.35rem}.item span{margin-right:auto;font-weight:600;overflow-wrap:anywhere}.item a{background:#ffecee;color:#bd1022;padding:0 .9rem}.item a:hover{background:#ffdbdf}.heart[aria-pressed=true] svg{fill:#d9192d;color:#d9192d}#grid.list{display:block;background:white;border-radius:1.5rem;padding:0 1.2rem}.list>:first-child{border:none}footer{text-align:center;padding:2rem 0;color:#64646d;font-size:.85rem}
+@media(max-width:1040px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){nav{height:4.3rem;gap:0}nav span{display:none}strong{font-size:1.03rem}i{width:23px;height:18px}nav button{padding:0 .8rem}nav .primary{padding:0 .9rem}section{aspect-ratio:auto;background:linear-gradient(#fcfcfe 0%,#fcfcfe calc(100% - 51vw),transparent calc(100% - 36vw)),var(--photo) right bottom/166% auto no-repeat;padding:1.7rem 0 49vw;align-items:center;text-align:center;border-radius:1.5rem}h1{font-size:2.5rem}p{margin:.65rem 0 .9rem;font-size:.95rem}.row{flex-wrap:wrap;margin:1.6rem 0 1rem;gap:1rem}label{width:100%}#grid{gap:.7rem}.brand{padding:1.2rem .3rem;flex-direction:column;text-align:center;gap:.6rem;font-size:1rem}.brand svg{display:none}.item{font-size:.93rem}#grid.list,dialog{padding:1rem}.item a{padding:0 .7rem}.item a svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){header{background:#f5f5f7}dialog::backdrop{background:#151519cc}button,a,label{outline:1px solid currentColor}}
+</style>
+<header><nav><strong><i></i>BeamNG Mods</strong><button id="fav" aria-label="Favoriler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg><span>Favoriler</span></button><button id="ask" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"/></svg> Mod iste</button></nav></header>
+<main><section><h1>BeamNG<br>Mod Arşivi</h1><p>8 marka · 18 araç modu</p><button id="browse">Modları keşfet <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4V20M5 13L12 20 19 13"/></svg></button></section>
+<div class="row" id="bar" style="scroll-margin-top:6rem"><h2 id="title">Markalar</h2><label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15L21 21"/></svg><input type="search" id="query" aria-label="Marka veya model ara" placeholder="Marka veya model ara"></label></div>
+<div id="grid"></div><footer>Modlar belirli aralıklarla güncellenir.</footer></main>
+<dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div><div id="panel"></div></dialog>
+<script>
+const brands=[{"name": "Alfa Romeo", "logo": "assets/alfa-romeo.png", "mods": [["Giulia", "https://drive.google.com/file/d/1JbJA6aKvZ1Sk5H63_POPMY1v12_YtRPQ/view?usp=sharing"]]}, {"name": "Audi", "logo": "assets/audi.png", "mods": [["A4", "https://drive.google.com/file/d/1X8hs6HsFQxk2Ze1ENaBGsR2bpHx_KGzh/view?usp=sharing"], ["RS5", "https://drive.google.com/file/d/1aIPalYsZTZ0vCvoe2ddBwDNSJqfvqH4K/view?usp=sharing"], ["A6", "https://drive.google.com/file/d/1IYQ8tc0ZH7maFQsXuMPuXaEo30W8yVrd/view?usp=sharing"], ["RS7", "https://drive.google.com/file/d/1siWNK_dfaG5dzw1SQE0YHvECnVyvyoSw/view?usp=sharing"], ["A8 / S8", "https://drive.google.com/file/d/18O9jXInAzgsaJdudoc9dz_oDqD4RjukR/view?usp=sharing"], ["Q8", "https://drive.google.com/file/d/19nWWUdVe0qeehdGif52IyXCQUETq5_q2/view?usp=sharing"]]}, {"name": "BMW", "logo": "assets/bmw.png", "mods": [["1 series F21 (B48 Swapped)", "https://drive.google.com/file/d/1dzobJmwE7Cub0BF6Mo3pxTP793r2mBLo/view?usp=sharing"], ["2 series F22 - F82 (B58/S58/N58)", "https://drive.google.com/file/d/12KMDOP7_6rNt6rE73O1Yzb5re6X20dij/view?usp=sharing"], ["E60", "https://drive.google.com/file/d/1YutOsYdn4mnYLZ6dJQtL98jk86zqA1i8/view?usp=sharing"]]}, {"name": "Honda", "logo": "assets/honda.png", "mods": [["Civic B16", "https://drive.google.com/file/d/15zn93sw4k3GSnPdhyu5R6j_27ZYXD0SN/view?usp=sharing"], ["S2000", "https://drive.google.com/file/d/1Hm9ghoVQFXsiMEHZI7HNbg1aRKIWy3eg/view?usp=sharing"]]}, {"name": "Renault", "logo": "assets/renault.png", "mods": [["Megane 4", "https://drive.google.com/file/d/1cgijcIPrZbWwv9c9GY2KOJUsiQViJxjS/view?usp=sharing"]]}, {"name": "\u0160koda", "logo": "assets/skoda.png", "mods": [["Superb", "https://drive.google.com/file/d/15eq20zIEBCpqiaj9uAWXF_jP4wnNQ0Kf/view?usp=sharing"]]}, {"name": "Toyota", "logo": "assets/toyota.png", "mods": [["Supra", "https://drive.google.com/file/d/1t1PB2evbZYiEoMm1HL9v6Cz06kSsrezW/view?usp=sharing"]]}, {"name": "Volkswagen", "logo": "assets/volkswagen.png", "mods": [["Scirocco", "https://drive.google.com/file/d/1TqJFajFZN4_dJbHXCSaZM_UN032vSo3r/view?usp=sharing"], ["Passat", "https://drive.google.com/file/d/1ohgCJ1Htq7yKkxB9Kksl8wftH5hN8-bH/view?usp=sharing"], ["Golf 4", "https://drive.google.com/file/d/10Kb7Q_z_0otHP4YOXpEnGM56EViqlYvw/view?usp=sharing"]]}], $=id=>document.getElementById(id), modal=document.querySelector('dialog'), grid=$('grid'),q=$('query'), panel=$('panel'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+let saved=new Set, mode=''
+try{saved=new Set(JSON.parse(localStorage.beamFav||'[]'))}catch{}
+const all=brands.flatMap(b=>b.mods.map(([name,url])=>({brand:b.name,name,url})))
+function rows(target,items){
+target.replaceChildren()
+for(const m of items){
+const el=document.createElement('div')
+el.className='item'
+el.innerHTML='<span><small>'+m.brand+'</small>'+m.name+'</span><button class="heart" aria-label="'+m.name+' favorisi" aria-pressed="'+saved.has(m.url)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 -1 12 6C17 -1 26 5 21 12Z"/></svg></button><a target="_blank" rel="noopener" href="'+m.url+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15 17 10M4 16V20H20V16"/></svg> İndir</a>'
+el.querySelector('button').onclick=e=>{
+if(saved.has(m.url))saved.delete(m.url);else saved.add(m.url)
+try{localStorage.beamFav=JSON.stringify([...saved])}catch{}
+e.currentTarget.setAttribute('aria-pressed',saved.has(m.url))
+if(mode==='fav'&&modal.open)favorites()
+}
+target.append(el)
+}}
+function show(title,type){
+mode=type;$('heading').textContent=title
+if(!modal.open){modal.showModal()
+if(!reduce.matches)modal.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:190,easing:'ease-out'})}}
+function favorites(){show('Favoriler','fav');rows(panel,all.filter(m=>saved.has(m.url)));if(!panel.children.length)panel.textContent='Bir modun yanındaki kalbe dokunarak favorilerine ekleyebilirsin.'}
+$('fav').onclick=favorites
+$('close').onclick=()=>modal.close()
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()}
+modal.onclose=()=>{if(q.value)render()}
+$('ask').onclick=()=>{
+panel.innerHTML='<form action="https://formspree.io/f/mdaeqojo" method="POST" target="_blank"><input type="email" name="email" aria-label="E-posta adresin" placeholder="E-posta adresin" required><textarea rows="5" name="message" aria-label="Mesajın" placeholder="Hangi aracı görmek istersin?" required></textarea><button class="primary">Gönder</button></form>'
+show('Mod iste','ask')}
+function clean(s){return s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')}
+function render(){
+const term=clean(q.value)
+grid.classList.toggle('list',!!term)
+if(term){
+const hits=all.filter(m=>clean(m.brand+m.name).includes(term))
+$('title').textContent=hits.length+' sonuç'
+rows(grid,hits)
+if(!hits.length)grid.innerHTML='<div class="item">Mod bulunamadı. Başka bir marka veya model dene.</div>'
+return}
+$('title').textContent='Markalar'
+grid.replaceChildren()
+for(const b of brands){
+const btn=document.createElement('button')
+btn.className='brand'
+btn.innerHTML='<img alt="" src="'+b.logo+'"><span>'+b.name+'<small>'+b.mods.length+' mod</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L16 12 9 19"/></svg>'
+btn.onclick=()=>{rows(panel,all.filter(m=>m.brand===b.name));show(b.name,'brand')}
+grid.append(btn)
+}}
+q.oninput=render
+$('browse').onclick=()=>{q.focus({preventScroll:true});$('bar').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})}
+render()
+</script></html>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BEAMNG MODS</title>
-    <link rel="shortcut icon" href="data:image/png;base64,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" type="image/x-icon">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: black;
-            color: #e0e0e0;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: rgba(30, 30, 45, 0.95);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .contact-container {
-            max-width: 600px;
-            width: 100%;
-            margin: 40px auto 0;
-            background: rgba(30, 30, 45, 0.95);
-            border-radius: 16px;
-            padding: 0px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
-        }
-
-        .contact-container.active {
-            max-height: 1000px;
-            opacity: 1;
-            margin: 40px auto 80px;
-            padding: 40px;
-            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
-        }
-
-        header {
-            text-align: center;
-            padding-bottom: 30px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid #ffffff1a;
-        }
-
-        .contactme {
-            color: white;
-            background: #3b82f6;
-            border: 0px;
-            padding: 12px 28px;
-            margin: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: large;
-            transition: all 0.2s ease;
-        }
-
-        .contactme:hover {
-            background: #2563eb;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            color: #ffffff;
-            margin-bottom: 10px;
-            font-weight: 600;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        h2 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-bottom: 30px;
-            text-align: center;
-            font-weight: 400;
-        }
-
-        .subtitle {
-            font-size: 1em;
-            color: #999;
-        }
-
-        .brand-section {
-            margin-bottom: 50px;
-        }
-
-        .brand-header {
-            margin-bottom: 20px;
-            padding: 15px 20px;
-            background: rgba(45, 45, 60, 0.6);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .brand-header:hover {
-            background: rgba(55, 55, 75, 0.8);
-            border-color: rgba(59, 130, 246, 0.3);
-            transform: translateX(5px);
-        }
-
-        .brand-name {
-            font-size: 1.8em;
-            font-weight: 400;
-            color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand-name::after {
-            content: '▼';
-            font-size: 0.6em;
-            transition: transform 0.3s ease;
-        }
-
-        .brand-header.collapsed .brand-name::after {
-            transform: rotate(-90deg);
-        }
-
-        .models-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-height: 1000px;
-            overflow: hidden;
-            transition: max-height 0.3s ease, opacity 0.3s ease;
-            opacity: 1;
-        }
-
-        .models-list.collapsed {
-            max-height: 0;
-            opacity: 0;
-        }
-
-        .model-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: rgba(40, 40, 55, 0.5);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .model-item:hover {
-            background: rgba(50, 50, 70, 0.7);
-            transform: translateX(10px);
-            border-color: rgba(59, 130, 246, 0.2);
-        }
-
-        .model-name {
-            font-size: 1em;
-            color: #e0e0e0;
-        }
-
-        .download-btn {
-            padding: 8px 24px;
-            background: #10b981;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 0.9em;
-            transition: background 0.2s ease;
-            font-weight: 500;
-        }
-
-        .download-btn:hover {
-            background: #059669;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        input[type="email"],
-        textarea {
-            width: 100%;
-            padding: 15px 20px;
-            background: rgba(40, 40, 55, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            color: #e0e0e0;
-            font-size: 1em;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        input[type="email"]:focus,
-        textarea:focus {
-            outline: none;
-            border-color: rgba(59, 130, 246, 0.5);
-            background: rgba(50, 50, 70, 0.8);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-
-        input[type="email"]::placeholder,
-        textarea::placeholder {
-            color: #999;
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        button[type="submit"],
-        .back-button {
-            padding: 12px 30px;
-            background: #3b82f6;
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background 0.2s ease;
-            font-family: inherit;
-            text-decoration: none;
-            text-align: center;
-            display: inline-block;
-            font-weight: 500;
-        }
-
-        button[type="submit"]:hover,
-        .back-button:hover {
-            background: #2563eb;
-        }
-
-        button[type="submit"]:active,
-        .back-button:active {
-            background: #1d4ed8;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            h2 {
-                font-size: 1.5em;
-            }
-
-            .brand-name {
-                font-size: 1.5em;
-            }
-
-            .model-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <div class="container">
-        <header>
-            <h1>BeamNG Mod Archive</h1>
-
-            <p class="subtitle">--------------------------------------------------------</p>
-            <p class="subtitle">|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modlar belirli araliklarla
-                guncellenmektedir&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</p>
-            <p class="subtitle">|&nbsp;istediginiz modlari alttaki butondan yazabilirsiniz&nbsp;|</p>
-            <p class="subtitle">--------------------------------------------------------</p>
-
-            <button onclick="showContact()" class="contactme">
-                Bana Ulaş & Mod Iste
-            </button>
-        </header>
-
-        <div class="contact-container">
-            <h2>İletişim Formu</h2>
-            <form action="https://formspree.io/f/mdaeqojo" method="POST">
-                <input type="email" name="email" placeholder="Mail adresin" required>
-                <textarea name="message" placeholder="Mesajın" required></textarea>
-                <button type="submit">Gönder</button>
-                <button type="button" class="back-button" onclick="showMain()">Kapat</button>
-            </form>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">ALFA ROMEO</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Giulia</span>
-                    <a href="https://drive.google.com/file/d/1JbJA6aKvZ1Sk5H63_POPMY1v12_YtRPQ/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">AUDI</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">A4</span>
-                    <a href="https://drive.google.com/file/d/1X8hs6HsFQxk2Ze1ENaBGsR2bpHx_KGzh/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">RS5</span>
-                    <a href="https://drive.google.com/file/d/1aIPalYsZTZ0vCvoe2ddBwDNSJqfvqH4K/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">A6</span>
-                    <a href="https://drive.google.com/file/d/1IYQ8tc0ZH7maFQsXuMPuXaEo30W8yVrd/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">RS7</span>
-                    <a href="https://drive.google.com/file/d/1siWNK_dfaG5dzw1SQE0YHvECnVyvyoSw/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">A8 / S8</span>
-                    <a href="https://drive.google.com/file/d/18O9jXInAzgsaJdudoc9dz_oDqD4RjukR/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">Q8</span>
-                    <a href="https://drive.google.com/file/d/19nWWUdVe0qeehdGif52IyXCQUETq5_q2/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">BMW</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">1 series F21 (B48 Swapped)</span>
-                    <a href="https://drive.google.com/file/d/1dzobJmwE7Cub0BF6Mo3pxTP793r2mBLo/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">2 series F22 - F82 (B58/S58/N58)</span>
-                    <a href="https://drive.google.com/file/d/12KMDOP7_6rNt6rE73O1Yzb5re6X20dij/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">E60</span>
-                    <a href="https://drive.google.com/file/d/1YutOsYdn4mnYLZ6dJQtL98jk86zqA1i8/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">HONDA</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Civic B16</span>
-                    <a href="https://drive.google.com/file/d/15zn93sw4k3GSnPdhyu5R6j_27ZYXD0SN/view?usp=sharing" class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">S2000</span>
-                    <a href="https://drive.google.com/file/d/1Hm9ghoVQFXsiMEHZI7HNbg1aRKIWy3eg/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">RENAULT</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Megane 4</span>
-                    <a href="https://drive.google.com/file/d/1cgijcIPrZbWwv9c9GY2KOJUsiQViJxjS/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">SKODA</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Superb</span>
-                    <a href="https://drive.google.com/file/d/15eq20zIEBCpqiaj9uAWXF_jP4wnNQ0Kf/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">TOYOTA</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Supra</span>
-                    <a href="https://drive.google.com/file/d/1t1PB2evbZYiEoMm1HL9v6Cz06kSsrezW/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brand-section">
-            <div class="brand-header collapsed" onclick="toggleBrand(this)">
-                <h2 class="brand-name">VOLKSWAGEN</h2>
-            </div>
-            <div class="models-list collapsed">
-                <div class="model-item">
-                    <span class="model-name">Scirocco</span>
-                    <a href="https://drive.google.com/file/d/1TqJFajFZN4_dJbHXCSaZM_UN032vSo3r/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">Passat</span>
-                    <a href="https://drive.google.com/file/d/1ohgCJ1Htq7yKkxB9Kksl8wftH5hN8-bH/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-                <div class="model-item">
-                    <span class="model-name">Golf 4</span>
-                    <a href="https://drive.google.com/file/d/10Kb7Q_z_0otHP4YOXpEnGM56EViqlYvw/view?usp=sharing"
-                        class="download-btn">İndir</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function toggleBrand(header) {
-            const modelsList = header.nextElementSibling;
-            header.classList.toggle('collapsed');
-            modelsList.classList.toggle('collapsed');
-        }
-
-        function showContact() {
-            const contactContainer = document.querySelector('.contact-container');
-            contactContainer.classList.add('active');
-            setTimeout(() => {
-                contactContainer.scrollIntoView({ behavior: 'smooth', block: 'end' });
-            }, 300);
-        }
-
-        function showMain() {
-            document.querySelector('.contact-container').classList.remove('active');
-        }
-    </script>
-</body>
-
-</html>
